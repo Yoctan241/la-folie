@@ -1,0 +1,405 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --pink-light: #ffe4ec;
+  --pink: #ff6b9d;
+  --pink-dark: #e91e63;
+  --red: #ff4757;
+  --red-dark: #c0392b;
+  --white: #ffffff;
+  --shadow: rgba(233, 30, 99, 0.3);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffe4ec 0%, #ffb6c1 50%, #ff69b4 100%);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Container des cœurs flottants */
+#hearts-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  top: -50px;
+  animation: floatDown linear forwards;
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes floatDown {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+/* Container des confettis */
+#confetti-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.confetti {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 10px;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* Application principale */
+#app {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 500px;
+  padding: 20px;
+}
+
+/* Carte Valentine */
+.valentine-card {
+  background: var(--white);
+  border-radius: 30px;
+  padding: 40px 30px;
+  box-shadow: 
+    0 20px 60px var(--shadow),
+    0 0 0 5px rgba(255, 255, 255, 0.5);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s ease;
+}
+
+.valentine-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 182, 193, 0.3) 0%, transparent 60%);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.valentine-card.fade-out {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.envelope {
+  position: relative;
+  z-index: 1;
+}
+
+/* Icône cœur */
+.heart-icon {
+  font-size: 60px;
+  margin-bottom: 10px;
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.1); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.15); }
+}
+
+/* Titre */
+.title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.8rem;
+  color: var(--pink-dark);
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 4px rgba(233, 30, 99, 0.2);
+}
+
+/* Question */
+.question {
+  font-size: 1.4rem;
+  color: #555;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* Décoration cœurs */
+.hearts-decoration {
+  font-size: 1.5rem;
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.hearts-decoration span {
+  animation: bounce 0.6s ease-in-out infinite;
+}
+
+.hearts-decoration span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.hearts-decoration span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Boutons */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  min-height: 80px;
+  align-items: center;
+  position: relative;
+}
+
+.btn {
+  padding: 15px 35px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Bouton Oui */
+.btn-yes {
+  background: linear-gradient(135deg, var(--pink) 0%, var(--red) 100%);
+  color: var(--white);
+  box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);
+  transform-origin: center;
+  transition: all 0.3s ease;
+}
+
+.btn-yes:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 35px rgba(255, 107, 157, 0.5);
+}
+
+.btn-yes .btn-text {
+  display: block;
+}
+
+.btn-yes .btn-hearts {
+  display: none;
+  animation: heartPop 0.5s ease;
+}
+
+.btn-yes:hover .btn-text {
+  display: none;
+}
+
+.btn-yes:hover .btn-hearts {
+  display: block;
+}
+
+@keyframes heartPop {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* Bouton Non */
+.btn-no {
+  background: #ddd;
+  color: #666;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.btn-no:hover {
+  background: #ccc;
+}
+
+/* Indice humoristique */
+.hint {
+  margin-top: 20px;
+  font-size: 0.95rem;
+  color: var(--pink-dark);
+  min-height: 25px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  font-style: italic;
+}
+
+.hint.show {
+  opacity: 1;
+  animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Écran de réponse */
+.response-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.response-screen.hidden {
+  display: none;
+}
+
+.response-screen.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.response-content {
+  text-align: center;
+  animation: zoomIn 0.5s ease forwards;
+}
+
+@keyframes zoomIn {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.big-heart {
+  font-size: 100px;
+  animation: heartbeat 1s ease-in-out infinite, float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.response-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 4rem;
+  color: var(--white);
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+  margin: 20px 0;
+}
+
+.response-text {
+  font-size: 1.5rem;
+  color: var(--white);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  margin: 10px 0;
+}
+
+/* Explosion de cœurs */
+.hearts-explosion {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 30px auto;
+}
+
+.explosion-heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 24px;
+  opacity: 0;
+  animation: explode 1s ease forwards;
+}
+
+@keyframes explode {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--x, 0)), calc(-50% + var(--y, 0))) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .title {
+    font-size: 2.2rem;
+  }
+  
+  .question {
+    font-size: 1.2rem;
+  }
+  
+  .btn {
+    padding: 12px 25px;
+    font-size: 1rem;
+  }
+  
+  .valentine-card {
+    padding: 30px 20px;
+    margin: 10px;
+  }
+  
+  .response-title {
+    font-size: 3rem;
+  }
+  
+  .response-text {
+    font-size: 1.2rem;
+  }
+}
+
